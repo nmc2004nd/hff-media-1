@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590" role="img" aria-labelledby="title desc">
+  <title id="title">Đường kết hợp để mở rộng dữ liệu demonstration robot</title>
+  <desc id="desc">Demonstration giá trị cao của người, dữ liệu sinh từ mô phỏng và kinh nghiệm hình ảnh rộng hơn đi qua cổng thực thi và chất lượng, rồi hội tụ thành hỗn hợp dữ liệu không đồng nhất.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .title { font: 700 30px Inter, "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 17px Inter, "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #475569; }
+      .heading { font: 700 18px Inter, "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #0f172a; }
+      .label { font: 650 16px Inter, "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #0f172a; }
+      .small { font: 400 14px Inter, "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif; fill: #334155; }
+      .arrow { stroke: #64748b; stroke-width: 2.2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="590" rx="24" fill="#f8fafc"/>
+  <text x="600" y="48" text-anchor="middle" class="title">Các hệ dữ liệu demonstration gần đây đang ghép những nguồn bổ sung nhau</text>
+  <text x="600" y="78" text-anchor="middle" class="subtitle">Chỉ khi embodiment, thực thi, timing và kết quả vẫn rõ ràng thì tăng quy mô dữ liệu mới có nghĩa.</text>
+
+  <rect x="42" y="132" width="244" height="112" rx="16" fill="#dbeafe" stroke="#60a5fa"/>
+  <text x="164" y="164" text-anchor="middle" class="heading">Seed do người dẫn</text>
+  <text x="164" y="194" text-anchor="middle" class="small">Teleoperation</text>
+  <text x="164" y="218" text-anchor="middle" class="small">Dẫn tay / thu cầm tay</text>
+
+  <rect x="42" y="300" width="244" height="112" rx="16" fill="#f3e8ff" stroke="#c084fc"/>
+  <text x="164" y="332" text-anchor="middle" class="heading">Kinh nghiệm rộng hơn</text>
+  <text x="164" y="362" text-anchor="middle" class="small">Video người và góc nhìn thứ nhất</text>
+  <text x="164" y="386" text-anchor="middle" class="small">Dataset robot không đồng nhất</text>
+
+  <rect x="355" y="132" width="244" height="280" rx="16" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="477" y="168" text-anchor="middle" class="heading">Mở rộng tự động</text>
+  <rect x="385" y="194" width="184" height="44" rx="8" fill="#ffffff"/>
+  <text x="477" y="222" text-anchor="middle" class="label">Scripted expert</text>
+  <rect x="385" y="256" width="184" height="44" rx="8" fill="#ffffff"/>
+  <text x="477" y="284" text-anchor="middle" class="label">Expert học được</text>
+  <rect x="385" y="318" width="184" height="60" rx="8" fill="#ffffff"/>
+  <text x="477" y="343" text-anchor="middle" class="label">Từ seed:</text>
+  <text x="477" y="364" text-anchor="middle" class="label">Tự động tăng cường</text>
+
+  <rect x="668" y="132" width="244" height="280" rx="16" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="790" y="168" text-anchor="middle" class="heading">Cổng chất lượng</text>
+  <rect x="698" y="194" width="184" height="44" rx="8" fill="#ffffff"/>
+  <text x="790" y="222" text-anchor="middle" class="label">retarget + phát lại</text>
+  <rect x="698" y="256" width="184" height="44" rx="8" fill="#ffffff"/>
+  <text x="790" y="284" text-anchor="middle" class="label">Thực thi vật lý</text>
+  <rect x="698" y="318" width="184" height="60" rx="8" fill="#ffffff"/>
+  <text x="790" y="343" text-anchor="middle" class="label">Kết quả + dữ liệu</text>
+  <text x="790" y="364" text-anchor="middle" class="label">kiểm tra chất lượng</text>
+
+  <rect x="981" y="132" width="177" height="280" rx="16" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="1069" y="168" text-anchor="middle" class="heading" style="font-size: 15.84px;"><tspan x="1069" dy="-0.49em" style="font-size: 15.84px;">Hỗn hợp đã</tspan><tspan x="1069" dy="1.0em" style="font-size: 15.84px;">nghiệm thu</tspan></text>
+  <text x="1069" y="211" text-anchor="middle" class="small">Action gốc của robot</text>
+  <text x="1069" y="239" text-anchor="middle" class="small">Observation đã căn</text>
+  <text x="1069" y="267" text-anchor="middle" class="small">Metadata tác vụ</text>
+  <text x="1069" y="295" text-anchor="middle" class="small">Nhãn kết quả</text>
+  <line x1="1009" y1="322" x2="1129" y2="322" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="1069" y="352" text-anchor="middle" class="small">Chỉ khi ngữ nghĩa rõ ràng</text>
+  <text x="1069" y="376" text-anchor="middle" class="small">mới gộp được</text>
+  <text x="1069" y="398" text-anchor="middle" class="small" style="font-size: 13.58px;">dữ liệu chéo embodiment</text>
+
+  <path d="M286 188 H347" class="arrow"/>
+  <path d="M286 356 H320 V360 H347" class="arrow"/>
+  <path d="M599 272 H660" class="arrow"/>
+  <path d="M912 272 H973" class="arrow"/>
+
+  <rect x="315" y="465" width="570" height="70" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="7 6"/>
+  <text x="600" y="494" text-anchor="middle" class="label">Vòng lặp cải tiến</text>
+  <text x="600" y="518" text-anchor="middle" class="small">Thất bại và tác vụ chưa phủ quyết định seed, script hay teacher kế tiếp</text>
+  <path d="M1069 420 V500 H894" class="arrow"/>
+  <path d="M306 500 H164 V421" class="arrow"/>
+
+  <text x="600" y="567" text-anchor="middle" class="subtitle">L08 nghiên cứu một nhánh script minh bạch; các bài sau mới định nghĩa cách lưu và policy dùng thế nào.</text>
+</svg>

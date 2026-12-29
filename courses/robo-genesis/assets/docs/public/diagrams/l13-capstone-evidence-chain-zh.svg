@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Capstone L13 là một chuỗi bằng chứng có giới hạn kết luận rõ ràng</title>
+  <desc id="desc">Sáu cổng bằng chứng nối nhau tạo thành Capstone: môi trường, dataset và provenance, checkpoint và processors, điều kiện đã chốt, rollout thời gian thực, và báo cáo có phạm vi rõ. Mỗi cổng nói nó chứng minh được gì và không chứng minh được gì; báo cáo nối số đếm, độ bất định, video, giới hạn và lệnh tái lập mà không tuyên bố quá bằng chứng.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 31px Inter, ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px Inter, ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .stage { font: 700 13px Inter, ui-sans-serif, system-ui, sans-serif; }
+      .heading { font: 700 17px Inter, ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .label { font: 700 11px Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.6px; }
+      .body { font: 400 13px Inter, ui-sans-serif, system-ui, sans-serif; fill: #334155; }
+      .small { font: 500 12px Inter, ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .code { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .flow { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" rx="24" fill="#f8fafc"/>
+  <text x="800" y="45" text-anchor="middle" class="title">Capstone là một chuỗi bằng chứng kiểm toán được, không phải một dãy dấu tích xanh</text>
+  <text x="800" y="77" text-anchor="middle" class="subtitle">Mỗi cổng mở khoá thí nghiệm kế tiếp, đồng thời giữ rõ ranh giới điều chưa chứng minh.</text>
+
+  <rect x="35" y="115" width="1510" height="55" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="800" y="149" text-anchor="middle" class="body">Câu hỏi → checkpoint này làm được gì dưới một điều kiện tham chiếu và một điều kiện held-out đã khai báo?</text>
+
+  <rect x="35" y="205" width="235" height="405" rx="19" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+  <rect x="55" y="225" width="74" height="28" rx="14" fill="#dbeafe"/>
+  <text x="92" y="244" text-anchor="middle" class="stage" fill="#1d4ed8">Cổng 1</text>
+  <text x="152" y="286" text-anchor="middle" class="heading">Môi trường:</text>
+  <text x="152" y="310" text-anchor="middle" class="heading">danh tính</text>
+  <rect x="57" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="152" y="356" text-anchor="middle" class="code">Python · Genesis</text>
+  <text x="152" y="376" text-anchor="middle" class="code">Torch/HIP · GPU · render</text>
+  <text x="57" y="425" class="label" fill="#1d4ed8">Chứng minh được</text>
+  <text x="57" y="449" class="body">runtime mong đợi và</text>
+  <text x="57" y="470" class="body">camera thời gian thực dùng được</text>
+  <text x="57" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="57" y="535" class="body">dữ liệu, checkpoint hay</text>
+  <text x="57" y="556" class="body">hành vi tác vụ hợp lệ</text>
+
+  <path d="M270 407.5 H290" class="flow"/>
+
+  <rect x="290" y="205" width="235" height="405" rx="19" fill="#ecfeff" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="310" y="225" width="74" height="28" rx="14" fill="#cffafe"/>
+  <text x="347" y="244" text-anchor="middle" class="stage" fill="#0e7490">Cổng 2</text>
+  <text x="407" y="286" text-anchor="middle" class="heading">Dataset +</text>
+  <text x="407" y="310" text-anchor="middle" class="heading">provenance</text>
+  <rect x="312" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#a5f3fc"/>
+  <text x="407" y="356" text-anchor="middle" class="code">schema · FPS · camera</text>
+  <text x="407" y="376" text-anchor="middle" class="code">tác vụ · domain support</text>
+  <text x="312" y="425" class="label" fill="#0e7490">Chứng minh được</text>
+  <text x="312" y="449" class="body">demonstration, phân phối train:</text>
+  <text x="312" y="470" class="body">danh tính</text>
+  <text x="312" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="312" y="535" class="body">việc tối ưu đã học được</text>
+  <text x="312" y="556" class="body">policy hữu ích</text>
+
+  <path d="M525 407.5 H545" class="flow"/>
+
+  <rect x="545" y="205" width="235" height="405" rx="19" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  <rect x="565" y="225" width="74" height="28" rx="14" fill="#e0e7ff"/>
+  <text x="602" y="244" text-anchor="middle" class="stage" fill="#4338ca">Cổng 3</text>
+  <text x="662" y="286" text-anchor="middle" class="heading">Checkpoint +</text>
+  <text x="662" y="310" text-anchor="middle" class="heading">processors</text>
+  <rect x="567" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="662" y="356" text-anchor="middle" class="code" style="font-size: 10.51px;">trọng số · cấu hình · rename</text>
+  <text x="662" y="376" text-anchor="middle" class="code" style="font-size: 11.31px;">action horizon · nguồn gốc</text>
+  <text x="567" y="425" class="label" fill="#4338ca">Chứng minh được</text>
+  <text x="567" y="449" class="body">gói policy nhận diện được</text>
+  <text x="567" y="470" class="body">và dựng lại được</text>
+  <text x="567" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="567" y="535" class="body">action của policy</text>
+  <text x="567" y="556" class="body">làm được tác vụ</text>
+
+  <path d="M780 407.5 H800" class="flow"/>
+
+  <rect x="800" y="205" width="235" height="405" rx="19" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <rect x="820" y="225" width="74" height="28" rx="14" fill="#ffedd5"/>
+  <text x="857" y="244" text-anchor="middle" class="stage" fill="#c2410c">Cổng 4</text>
+  <text x="917" y="286" text-anchor="middle" class="heading">Điều kiện đánh giá</text>
+  <text x="917" y="310" text-anchor="middle" class="heading">đã chốt</text>
+  <rect x="822" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#fed7aa"/>
+  <text x="917" y="356" text-anchor="middle" class="code">tác vụ · dwell · seeds</text>
+  <text x="917" y="376" text-anchor="middle" class="code">tham chiếu · held-out</text>
+  <text x="822" y="425" class="label" fill="#c2410c">Chứng minh được</text>
+  <text x="822" y="449" class="body">phép đo công bằng, giải thích</text>
+  <text x="822" y="470" class="body">và tái lập được</text>
+  <text x="822" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="822" y="535" class="body">trước khi chạy episode thật:</text>
+  <text x="822" y="556" class="body">Kết quả tác vụ</text>
+
+  <path d="M1035 407.5 H1055" class="flow"/>
+
+  <rect x="1055" y="205" width="235" height="405" rx="19" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+  <rect x="1075" y="225" width="74" height="28" rx="14" fill="#d1fae5"/>
+  <text x="1112" y="244" text-anchor="middle" class="stage" fill="#047857">Cổng 5</text>
+  <text x="1172" y="286" text-anchor="middle" class="heading">Phản hồi thời gian thực</text>
+  <text x="1172" y="310" text-anchor="middle" class="heading">rollout</text>
+  <rect x="1077" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="1172" y="356" text-anchor="middle" class="code">bản ghi episode · số đếm</text>
+  <text x="1172" y="376" text-anchor="middle" class="code">video · nguyên nhân</text>
+  <text x="1077" y="425" class="label" fill="#047857">Chứng minh được</text>
+  <text x="1077" y="449" class="body">hành vi tác vụ mô phỏng</text>
+  <text x="1077" y="470" class="body">dưới giao thức này</text>
+  <text x="1077" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="1077" y="535" class="body">domain chưa thử hay</text>
+  <text x="1077" y="556" class="body">biểu hiện trên robot thật</text>
+
+  <path d="M1290 407.5 H1310" class="flow"/>
+
+  <rect x="1310" y="205" width="235" height="405" rx="19" fill="#faf5ff" stroke="#c084fc" stroke-width="2"/>
+  <rect x="1330" y="225" width="74" height="28" rx="14" fill="#f3e8ff"/>
+  <text x="1367" y="244" text-anchor="middle" class="stage" fill="#7e22ce">Cổng 6</text>
+  <text x="1427" y="286" text-anchor="middle" class="heading">Báo cáo có</text>
+  <text x="1427" y="310" text-anchor="middle" class="heading">phạm vi rõ</text>
+  <rect x="1332" y="334" width="191" height="55" rx="12" fill="#ffffff" stroke="#e9d5ff"/>
+  <text x="1427" y="356" text-anchor="middle" class="code">k/n + khoảng Wilson</text>
+  <text x="1427" y="376" text-anchor="middle" class="code" style="font-size: 11.38px;">thất bại · giới hạn · lệnh</text>
+  <text x="1332" y="425" class="label" fill="#7e22ce">Chứng minh được</text>
+  <text x="1332" y="449" class="body">câu trả lời truy vết được</text>
+  <text x="1332" y="470" class="body">cho câu hỏi policy đã định</text>
+  <text x="1332" y="511" class="label" fill="#b91c1c">Không chứng minh được</text>
+  <text x="1332" y="535" class="body">độ bền vững phổ quát hay</text>
+  <text x="1332" y="556" class="body">sim-to-real transfer</text>
+
+  <rect x="35" y="650" width="1510" height="180" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.7"/>
+  <text x="60" y="684" class="heading">Gói bằng chứng Capstone</text>
+  <rect x="60" y="708" width="276" height="76" rx="13" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="198" y="737" text-anchor="middle" class="code">Tóm tắt môi trường</text>
+  <text x="198" y="763" text-anchor="middle" class="small">phiên bản · thiết bị · render</text>
+  <rect x="356" y="708" width="276" height="76" rx="13" fill="#ecfeff" stroke="#a5f3fc"/>
+  <text x="494" y="737" text-anchor="middle" class="code">Kiểm toán artifact</text>
+  <text x="494" y="763" text-anchor="middle" class="small">danh tính dataset + checkpoint</text>
+  <rect x="652" y="708" width="276" height="76" rx="13" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="790" y="737" text-anchor="middle" class="code">Giao thức + điều kiện</text>
+  <text x="790" y="763" text-anchor="middle" class="small">chốt luật trước khi xem kết quả</text>
+  <rect x="948" y="708" width="276" height="76" rx="13" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="1086" y="737" text-anchor="middle" class="code">Kết quả + video</text>
+  <text x="1086" y="763" text-anchor="middle" class="small">mọi episode đều còn nhìn thấy</text>
+  <rect x="1244" y="708" width="276" height="76" rx="13" fill="#faf5ff" stroke="#e9d5ff"/>
+  <text x="1382" y="737" text-anchor="middle" class="code">Báo cáo + tái lập</text>
+  <text x="1382" y="763" text-anchor="middle" class="small">kết luận · giới hạn · bằng chứng kế tiếp</text>
+
+  <text x="800" y="858" text-anchor="middle" class="body">Không lần thành công nào vẫn hoàn thành được chuỗi này; tỉ lệ cao mà không có bản ghi thì không.</text>
+  <text x="800" y="887" text-anchor="middle" class="small">Sơ đồ gốc của khoá học RoboGenesis 101, L13.</text>
+</svg>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Chuyển đổi dữ liệu RoboTwin và hợp đồng huấn luyện LingBot</title>
+  <desc id="desc">50 thư mục tác vụ RoboTwin demo-clean được chuyển riêng thành 50 LeRobot v3 joint datasets. Một text manifest 50 mục chọn các dataset này cho huấn luyện LingBot. Kiểm toán rồi xét metadata shape và dtype thật, ánh xạ ba tên camera huấn luyện sang evaluator observation key và camera RoboTwin, phân biệt semantic joint groups, converter padding và số chiều lớn nhất của mô hình, và kiểm chứng normalization statistics phủ mọi group bắt buộc. Không shape nào được đoán từ tên file hay sức chứa lớn nhất.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#475569"/>
+    </marker>
+    <style>
+      .title { font: 700 31px Inter, ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 16px Inter, ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .lane { font: 700 17px Inter, ui-sans-serif, system-ui, sans-serif; }
+      .heading { font: 700 17px Inter, ui-sans-serif, system-ui, sans-serif; fill: #0f172a; }
+      .body { font: 400 13px Inter, ui-sans-serif, system-ui, sans-serif; fill: #334155; }
+      .small { font: 500 12px Inter, ui-sans-serif, system-ui, sans-serif; fill: #475569; }
+      .tag { font: 700 11px Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.6px; }
+      .code { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1e293b; }
+      .flow { stroke: #475569; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" rx="24" fill="#f8fafc"/>
+  <text x="800" y="45" text-anchor="middle" class="title">Hợp đồng huấn luyện là chuỗi gồm dataset, metadata, ánh xạ và thống kê</text>
+  <text x="800" y="77" text-anchor="middle" class="subtitle">manifest chọn 50 tác vụ chuyển đổi độc lập; ý nghĩa tensor do metadata và cấu hình thật định nghĩa, không do tên hay giá trị lớn nhất.</text>
+
+  <rect x="40" y="112" width="1520" height="310" rx="24" fill="#ecfeff" stroke="#22d3ee" stroke-width="2"/>
+  <rect x="64" y="132" width="270" height="34" rx="17" fill="#cffafe"/>
+  <text x="199" y="155" text-anchor="middle" class="lane" fill="#0e7490">Chuyển đổi và chọn</text>
+
+  <rect x="70" y="200" width="280" height="150" rx="18" fill="#ffffff" stroke="#67e8f9" stroke-width="1.8"/>
+  <text x="210" y="233" text-anchor="middle" class="heading">RoboTwin source</text>
+  <text x="210" y="264" text-anchor="middle" class="code">data/demo_clean/&lt;task&gt;</text>
+  <text x="210" y="292" text-anchor="middle" class="body">50 thư mục tác vụ</text>
+  <text x="210" y="317" text-anchor="middle" class="small">mỗi tác vụ nguồn tối đa 50 episodes</text>
+
+  <path d="M350 275 H430" class="flow"/>
+  <rect x="430" y="185" width="330" height="180" rx="18" fill="#ffffff" stroke="#67e8f9" stroke-width="1.8"/>
+  <text x="595" y="218" text-anchor="middle" class="heading">XPolicyLab conversion</text>
+  <text x="595" y="248" text-anchor="middle" class="code">transform_lerobot_v30_format.py</text>
+  <text x="595" y="281" text-anchor="middle" class="body">chuyển từng tác vụ · joint layout + padding</text>
+  <text x="595" y="305" text-anchor="middle" class="body">H.264 media · LeRobot-compatible reader</text>
+  <rect x="493" y="326" width="204" height="25" rx="12" fill="#cffafe"/>
+  <text x="595" y="343" text-anchor="middle" class="tag" fill="#0e7490">50 đầu ra độc lập</text>
+
+  <path d="M760 275 H840" class="flow"/>
+  <rect x="840" y="200" width="300" height="150" rx="18" fill="#ffffff" stroke="#67e8f9" stroke-width="1.8"/>
+  <text x="990" y="233" text-anchor="middle" class="heading">LeRobot v3 datasets</text>
+  <text x="990" y="264" text-anchor="middle" class="code">data/lerobot/</text>
+  <text x="990" y="287" text-anchor="middle" class="code">&lt;task&gt;_joint_v30</text>
+  <text x="990" y="319" text-anchor="middle" class="small">mỗi cái có metadata, episodes và media riêng</text>
+
+  <path d="M1140 275 H1220" class="flow"/>
+  <rect x="1220" y="185" width="310" height="180" rx="18" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+  <text x="1375" y="218" text-anchor="middle" class="heading">LingBot training manifest</text>
+  <text x="1375" y="250" text-anchor="middle" class="code">robotwin_demo_clean_</text>
+  <text x="1375" y="272" text-anchor="middle" class="code">joint_v30.txt</text>
+  <text x="1375" y="306" text-anchor="middle" class="body">50 mục chọn 50 dataset</text>
+  <text x="1375" y="333" text-anchor="middle" class="small">không phải một dataset directory chung</text>
+
+  <rect x="40" y="455" width="1520" height="365" rx="24" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="64" y="475" width="240" height="34" rx="17" fill="#e2e8f0"/>
+  <text x="184" y="498" text-anchor="middle" class="lane" fill="#334155">Kiểm toán bốn tầng</text>
+
+  <rect x="65" y="540" width="340" height="220" rx="18" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+  <rect x="85" y="558" width="106" height="26" rx="13" fill="#dbeafe"/>
+  <text x="138" y="576" text-anchor="middle" class="tag" fill="#1d4ed8">1 · METADATA</text>
+  <text x="235" y="614" text-anchor="middle" class="heading">Kiểm tra nội dung lưu thật</text>
+  <text x="235" y="647" text-anchor="middle" class="code">meta/info.json</text>
+  <text x="235" y="677" text-anchor="middle" class="body">image · state · action shapes</text>
+  <text x="235" y="701" text-anchor="middle" class="body">dtype · FPS · episodes · tasks</text>
+  <text x="235" y="735" text-anchor="middle" class="small">báo giá trị thật, không đoán</text>
+
+  <rect x="435" y="540" width="340" height="220" rx="18" fill="#ecfdf5" stroke="#34d399" stroke-width="1.8"/>
+  <rect x="455" y="558" width="106" height="26" rx="13" fill="#d1fae5"/>
+  <text x="508" y="576" text-anchor="middle" class="tag" fill="#047857">2 · CAMERAS</text>
+  <text x="605" y="614" text-anchor="middle" class="heading">Ánh xạ ba tầng tên</text>
+  <text x="605" y="646" text-anchor="middle" class="code">camera_top → cam_high → head_camera</text>
+  <text x="605" y="674" text-anchor="middle" class="code">camera_wrist_left → cam_left_wrist</text>
+  <text x="605" y="697" text-anchor="middle" class="code">camera_wrist_right → cam_right_wrist</text>
+  <text x="605" y="731" text-anchor="middle" class="small">training YAML · request key · simulator camera</text>
+
+  <rect x="805" y="540" width="340" height="220" rx="18" fill="#fff7ed" stroke="#fb923c" stroke-width="1.8"/>
+  <rect x="825" y="558" width="106" height="26" rx="13" fill="#ffedd5"/>
+  <text x="878" y="576" text-anchor="middle" class="tag" fill="#c2410c">3 · JOINTS</text>
+  <text x="975" y="614" text-anchor="middle" class="heading">Phân biệt ngữ nghĩa và sức chứa</text>
+  <text x="975" y="646" text-anchor="middle" class="code">arm=14 · end=14 · effector=2</text>
+  <text x="975" y="674" text-anchor="middle" class="body">converter layout + padding target</text>
+  <text x="975" y="699" text-anchor="middle" class="code">max_state/action_dim = 55</text>
+  <text x="975" y="731" text-anchor="middle" class="small">55 là sức chứa, không phải phép đoán stored shape</text>
+
+  <rect x="1175" y="540" width="360" height="220" rx="18" fill="#faf5ff" stroke="#c084fc" stroke-width="1.8"/>
+  <rect x="1195" y="558" width="126" height="26" rx="13" fill="#f3e8ff"/>
+  <text x="1258" y="576" text-anchor="middle" class="tag" fill="#7e22ce">4 · NORM STATS</text>
+  <text x="1355" y="614" text-anchor="middle" class="heading">Chứng minh group coverage</text>
+  <text x="1355" y="647" text-anchor="middle" class="code">robotwin.json</text>
+  <text x="1355" y="677" text-anchor="middle" class="body">có đủ state/action groups bắt buộc</text>
+  <text x="1355" y="701" text-anchor="middle" class="body">số chiều khớp semantic config</text>
+  <text x="1355" y="735" text-anchor="middle" class="small">thiếu thống kê thì preflight thất bại</text>
+
+  <path d="M405 650 H435" class="flow"/>
+  <path d="M775 650 H805" class="flow"/>
+  <path d="M1145 650 H1175" class="flow"/>
+
+  <text x="800" y="858" text-anchor="middle" class="body">Chỉ khi manifest, stored features, camera adapter, semantic groups, padding, model capacities và normalization keys nhất quán mới được bắt đầu huấn luyện.</text>
+  <text x="800" y="884" text-anchor="middle" class="small">Sơ đồ gốc của khoá học RoboGenesis 101, L14.</text>
+</svg>

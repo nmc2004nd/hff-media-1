@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+<title id="title">LTX Alpha Gen: video RGB, điều kiện tham chiếu, sinh và ghép độ trong suốt</title>
+<desc id="desc">Video RGB qua VAE thành tham chiếu liên tục, LTX-2.5 cùng Alpha Gen IC-LoRA sinh video độ trong suốt thang xám, rồi ghép với RGB gốc và nền mới.</desc>
+<defs><linearGradient id="alpha"><stop offset="0" stop-color="#000"/><stop offset=".5" stop-color="#888"/><stop offset="1" stop-color="#fff"/></linearGradient><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#187c88"/></marker></defs>
+<rect width="1200" height="440" rx="18" fill="#f4f8fb"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#19364e">
+<text x="40" y="48" font-size="25" font-weight="700">LTX Alpha Gen: để mô hình video sinh độ trong suốt</text>
+<text x="40" y="79" font-size="16" fill="#5a6f83">Minh hoạ cơ chế · thang xám là độ trong suốt · không có kết quả đo thật</text>
+<g fill="#fff" stroke="#b9d4df" stroke-width="2"><rect x="40" y="130" width="220" height="150" rx="12"/><rect x="330" y="130" width="240" height="150" rx="12"/><rect x="640" y="130" width="240" height="150" rx="12"/><rect x="950" y="130" width="210" height="150" rx="12"/></g>
+<g text-anchor="middle"><text x="150" y="171" font-size="21" font-weight="600">Video RGB đầu vào</text><text x="150" y="207" font-size="17">Mã hoá video VAE</text><text x="150" y="240" font-size="16" style="font-size: 12.78px;">token tham chiếu không - thời gian</text>
+<text x="450" y="171" font-size="21" font-weight="600" style="font-size: 14.35px;">Tham chiếu liên tục + nhiễu đích</text><text x="450" y="207" font-size="17">LTX-2.5 Transformer</text><text x="450" y="240" font-size="16">Alpha Gen IC-LoRA</text>
+<text x="760" y="171" font-size="21" font-weight="600" style="font-size: 19.87px;">Video matte thang xám</text><text x="760" y="205" font-size="17" style="font-size: 15.23px;">Giải mã VAE · khớp từng khung</text>
+<text x="1055" y="171" font-size="21" font-weight="600">Ghép trong suốt</text><text x="1055" y="207" font-size="17">RGB gốc + alpha</text><text x="1055" y="240" font-size="16">Thay nền / xuất RGBA</text></g>
+<rect x="685" y="226" width="150" height="24" rx="4" fill="url(#alpha)" stroke="#8094a5"/>
+<g stroke="#187c88" stroke-width="3" marker-end="url(#arrow)"><path d="M270 205H318"/><path d="M580 205H628"/><path d="M890 205H938"/></g>
+<path d="M150 290V337H1055V290" fill="none" stroke="#829eb1" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="420" y="320" width="370" height="32" rx="6" fill="#f4f8fb"/>
+<text x="605" y="343" font-size="17" text-anchor="middle" style="font-size: 16.17px;">RGB gốc giữ màu, matte cung cấp độ trong suốt</text>
+<text x="600" y="402" font-size="19" text-anchor="middle">output = source_rgb × alpha + new_background × (1 − alpha)</text>
+</g></svg>
